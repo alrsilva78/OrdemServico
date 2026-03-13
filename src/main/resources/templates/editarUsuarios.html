@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Ordens de Serviço - Editar Usuários</title>
+    <link rel="icon" href="/img/favicon.png" type="image/x-png">
+    <link rel="stylesheet" href="/css/abrirOs-style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="/js/dropDownMenu.js" defer></script>
+    <script src="/js/btnVoltar.js" defer></script>
+</head>
+<body id="body-home">
+
+<!-- Mensagem de erro -->
+<div th:if="${erro}" class="alert alert-danger">
+    <span th:text="${erro}"></span>
+</div>
+
+<div class="main-container">
+
+    <!-- Cabeçalho -->
+    <div class="topo-centralizado">
+        <div class="header-flex">
+            <img src="/img/logoSigos.png" alt="Logo SIGOS">
+            <div class="header-textos">
+                <h1 id="titulo-home">SIGOS - SISTEMA INTEGRADO DE GESTÃO DE ORDENS DE SERVIÇO</h1>
+                <h2 id="titulo-home2">Prefeitura Municipal de Belford Roxo</h2>
+            </div>
+            <img src="/img/logoPrefeitura.png" alt="Logo Prefeitura">
+
+            <div class="dropdown-user-container">
+                <div class="dropdown-user">
+                    <button class="btn-secundary" onclick="toggleDropdown()">
+                        Olá, <span th:text="${nome} ?: 'Usuário'"></span> ▼
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a href="alterarSenha">Alterar Senha</a></li><br>
+                        <li><a href="/sair">Sair do Sistema</a></li>
+                    </ul>
+
+                </div>
+            </div>
+        </div>
+        <hr class="header-divider">
+    </div>
+
+    <!-- Conteúdo principal -->
+    <div class="borda-container">
+        <div class="borda-form">
+
+            <!-- Formulário de Novo Local -->
+    <form id="formEditarUsuarios" th:action="@{/editarUsuarios}" method="post" th:object="${usuarioDTO}">
+    <input type="hidden" th:field="*{usu_id}">
+
+     <div class="form-group">
+    <label for="usu_nome">Nome</label>
+    <input type="text" id="usu_nome" th:field="*{usu_nome}" required>
+     </div> <br>
+
+    <div class="form-group">
+    <label for="usu_email">Email</label>
+    <input type="text" id="usu_email" th:field="*{usu_email}" required>
+     </div> <br>
+
+     <div class="form-group">
+    <label for="loc_id">Local</label>
+    <select id="loc_id" name="loc_id" th:field="*{loc_id}" class="form-control">
+        <option th:each="local : ${locais}"
+                th:value="${local.locId}"
+                th:text="${local.locNome}"
+                th:selected="${local.locId} == ${usuarioDTO.loc_id}" required>
+        </option>
+    </select>
+    </div>
+
+    <div class="form-group">
+    <label for="usu_nivel">Nível</label>
+    <select id="usu_nivel" th:field="*{usu_nivel}" required>
+        <option value="1" th:selected="*{usu_nivel == 1}">Administrador</option>
+        <option value="2" th:selected="*{usu_nivel == 2}">Técnico</option>
+        <option value="3" th:selected="*{usu_nivel == 3}">Usuário</option>
+    </select>
+     </div><br>
+
+     <div class="form-group">
+    <label for="usu_ativo">Ativo</label>
+    <select id="usu_ativo" th:field="*{usu_ativo}" required>
+        <option value="1" th:selected="*{usu_ativo == 1}">Sim</option>
+        <option value="0" th:selected="*{usu_ativo == 0}">Não</option>
+    </select>
+    </div><br>
+
+    <div class="form-group">
+    <button type="submit">Salvar</button>
+    </div><br>
+
+     <div class="form-group">
+            <a href="#" id="btnVoltar">Voltar</a>
+    </div>
+</form>
+
+
+            <!-- Fim do formulário -->
+
+        </div>
+    </div>
+</div>
+
+<!-- Rodapé -->
+<footer>
+    © 2025 Prefeitura Municipal de Belford Roxo | Desenvolvido por 
+    <a href="#">
+        Secretaria Municipal de Ciência e Tecnologia
+        <img src="img/whatsapp.png" alt="Contato" style="vertical-align: middle; width: 20px; height: 20px; margin-left: 5px;">
+        (021)-98207-6967
+    </a>
+</footer>
+
+</body>
+</html>

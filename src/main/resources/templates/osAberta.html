@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta http-equiv="Cache-Control" content="no-store" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+
+
+    <title>Sistema de Ordens de Serviço - Os Aberta</title>
+    <link rel="icon" href="/img/favicon.png" type="image/x-png">
+    <link rel="stylesheet" href="/css/os-style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="/js/menu-dinamico.js" defer></script>
+    <script src="/js/dropDownMenu.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="/js/visualizarPDF.js" defer></script>
+</head>
+<body id="body-home">
+
+<!-- Mensagem de erro -->
+<div th:if="${erro}" class="alert alert-danger">
+    <span th:text="${erro}"></span>
+</div>
+
+<div class="main-container">
+
+      <!-- Cabeçalho -->
+        <div class="topo-centralizado">
+    <div class="header-flex">
+        <img src="/img/logoSigos.png" alt="Logo SIGOS">
+        <div class="header-textos">
+            <h1 id="titulo-home">SIGOS - SISTEMA INTEGRADO DE GESTÃO DE ORDENS DE SERVIÇO</h1>
+            <h2 id="titulo-home2">Prefeitura Municipal de Belford Roxo</h2>
+        </div>
+        <img src="/img/logoPrefeitura.png" alt="Logo Prefeitura">
+        
+        <!-- Menu de usuário movido para dentro do cabeçalho -->
+        <div class="dropdown-user-container">
+            <div class="dropdown-user">
+                <button class="btn-secundary" onclick="toggleDropdown()">
+                    Olá, <span th:text="${nome} ?: 'Usuário'"></span> ▼
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a href="alterarSenha">Alterar Senha</a></li> <br>
+                    <li><a href="/sair">Sair do Sistema</a></li>
+                </ul>
+
+            </div>
+        </div>
+    </div>
+    <hr class="header-divider">
+    </div>
+
+    <!-- Conteúdo principal -->
+    <div class="borda-container">
+
+        <!-- Menu lateral -->
+        <div class="borda">
+            <h2 class="titulo-lateral">Menu</h2><br><br>
+            <form>
+                 <div class="form-group">
+            <button id="toggleMenu" class="btn-home" type="button">Ordens Serviço</button>
+        </div>
+        <br>
+        <div id="submenu" class="submenu">
+            <div class="form-group">
+                <button type="button" 
+                        class="btn-home selecionado"
+                        th:text="'Abertas (' + ${totalAbertas} + ')'"
+                        onclick="location.href='/osAberta'">
+                </button>
+
+            </div><br>
+            <div class="form-group">
+                <button type="button" 
+                        class="btn-home" 
+                        th:text="'Em Serviço (' + ${totalEmServico} + ')'"
+                        onclick="location.href='/osEmServico'"
+                        th:disabled="${(nivel != 1 and nivel != 2) or ativo != 1}"></button>
+            </div><br>
+
+             <div class="form-group">
+                <button type="button" 
+                        class="btn-home" 
+                        th:text="'Laboratório (' + ${totalLaboratorio} + ')'"
+                        onclick="location.href='/osEmLaboratorio'"
+                        th:disabled="${(nivel != 1 and nivel != 2) or ativo != 1}"></button>
+            </div><br>
+        
+            <div class="form-group">
+                <button type="button" 
+                        class="btn-home" 
+                         th:text="'Em Avaliação (' + ${totalEmAvaliacao} + ')'"
+                        onclick="location.href='/osAvaliacao'"></button>
+            </div><br>
+
+            <div class="form-group">
+                <button type="button" 
+                        class="btn-home" 
+                        th:text="'Finalizadas (' + ${totalFinalizadas} + ')'"
+                        onclick="location.href='/osFinalizada'"
+                        th:disabled="${(nivel != 1 and nivel != 2 and nivel != 3) or ativo != 1}"></button>
+            </div><br>
+
+            <div class="form-group">
+                <button type="button" 
+                        class="btn-home" 
+                        th:text="'Todas (' + ${totalTodas} + ')'"
+                        onclick="location.href='/osTodas'"
+                        th:disabled="${(nivel != 1 and nivel != 2) or ativo != 1}"></button>
+            </div><br>
+
+            <div class="form-group">
+                <button type="button" class="btn-home" onclick="location.href='/home'">Início</button>
+            </div>
+        </div>
+            </form>
+        </div>
+
+        <!-- Lista e busca -->
+        <div class="borda-form">
+            <div class="container mt-4">
+                <div class="header-with-search">
+                    <h1 class="titulo-form">Ordens de Serviço Abertas</h1>
+
+                    <div class="search-box">
+                        <form th:action="@{/osAberta}" method="get" class="search-form">
+                            <div class="input-group custom-search-group">
+                                <input type="text" class="form-control custom-search-input"
+                                        name="local"
+                                        id="localSearch"
+                                        placeholder="Digite o local..."
+                                       list="locaisList" 
+                                       autocomplete="off" th:disabled="${nivel == 3}">
+                                <datalist id="locaisList">
+                                    <option th:each="loc : ${locais}" th:value="${loc}"></option>
+                                </datalist>
+                                <button class="btn custom-search-btn" type="submit" th:disabled="${nivel == 3}">Buscar</button>
+                                <button class="btn custom-clear-btn" type="button"
+                                        onclick="window.location.href='/osAberta'"th:disabled="${nivel == 3}">Limpar</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Ações</th>
+                            <th>OS</th>
+                            <th>Data Abertura</th>
+                            <th>Usuário</th>
+                            <th>Tec. Resp.</th>
+                            <th>Secretaria</th>
+                            <th>Local</th>
+                            <th>Patrimônio</th>
+                            <th>Defeito</th>
+                            <th>Externo</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="ordem : ${ordens}"
+                        th:classappend="${ordem.prioridade} ? 'prioritaria'">
+                            <td class="acoes">
+                                <button class="btn-acao" title="Editar"
+                                        th:onclick="'window.location.href=\'/editarOsAberta/' + ${ordem.odsId} + '\';'"
+                                        th:disabled="${(nivel != 1 and nivel != 2) or ativo != 1}">
+                                    <img src="/img/editar.png" alt="Editar">
+                                </button>
+
+                               <button class="btn-acao visualizar-pdf" title="Visualizar"
+                                        th:data-id="${ordem.odsId}"
+                                        th:data-dataabertura="${#temporals.format(ordem.odsDataAbertura, 'dd-MM-yyyy HH:mm')}"
+                                        th:data-usuarioabertura="${ordem.usuNomeAbertura}"
+                                        th:data-usucelular="${ordem.usu_celular}" 
+                                        th:data-status="${ordem.odsStatus}"
+                                        th:data-patTombo="${ordem.patTombo}"
+                                        th:data-tppnome="${ordem.tpp_nome}"
+                                        th:data-patdescricao="${ordem.patDescricao}"
+                                        th:data-secnome="${ordem.secNome}"
+                                        th:data-patlocnome="${ordem.locNome}"
+                                        th:data-locendereco="${ordem.locEndereco}"
+                                        th:data-defnome="${ordem.defNome}"
+                                        th:data-descricaodefeito="${ordem.odsDescricaoDefeito}"
+                                        th:data-externo="${ordem.externo}"
+                                        th:data-prioridade="${ordem.prioridade}"
+                                        th:data-descricaoservico="${ordem.odsDescricaoServico}"
+                                        th:data-tecnome="${ordem.tecNome}"
+                                        th:data-descricaolaboratorio="${ordem.ods_descricao_lab}"
+                                        th:data-teclab="${ordem.tecLab}"
+                                        th:data-nomecontato="${ordem.ods_nome_contato}"
+                                        th:data-contato="${ordem.ods_contato}"
+
+                                        th:disabled="${(nivel != 1 and nivel != 2 and nivel != 3) or ativo != 1}">
+                                    <img src="/img/pdf.png" alt="Visualizar">
+                                </button>
+                                                            
+                                <button class="btn-acao" title="Por em Serviço"
+                                        th:onclick="'window.location.href=\'/porEmServico/' + ${ordem.odsId} + '\';'"
+                                        th:disabled="${(nivel != 1 and nivel != 2) or ativo != 1}">
+                                    <img src="/img/porEmServico.png" alt="Por em Serviço">
+                                </button>
+                            </td>
+                            <td><div class="clamp-text" th:text="${ordem.odsId}" th:title="${ordem.odsId}"></div></td>
+                           <td>
+                                <div class="clamp-text" 
+                                    th:text="${#temporals.format(ordem.odsDataAbertura, 'dd-MM-yyyy HH:mm')}">
+                                </div>
+                            </td>
+                            
+                            <td><div class="clamp-text" th:text="${ordem.usuNomeAbertura}" th:title="${ordem.usuNomeAbertura}"></div></td>
+                                <td><div class="clamp-text" th:text="${ordem.tecNome} ?: 'Sem técnico'" th:title="${ordem.tecNome} ?: 'Sem técnico'"></div></td>
+                                <td><div class="clamp-text" th:text="${ordem.secNome}" th:title="${ordem.secNome}"></div></td>
+                                <td><div class="clamp-text" th:text="${ordem.locNome}" th:title="${ordem.locNome}"></div></td>
+                                <td><div class="clamp-text" th:text="${ordem.patDescricao}" th:title="${ordem.patDescricao}"></div></td>
+                                <td><div class="clamp-text" th:text="${ordem.defNome}" th:title="${ordem.defNome}"></div></td>
+                                <td><div class="clamp-text" th:text="${ordem.externo} ? 'Sim' : 'Não'" th:title="${ordem.externo} ? 'Sim' : 'Não'"></div></td>
+
+                           
+                            <td class="status-coluna"
+                                th:classappend="${ordem.odsStatus == 1 ? 'status-aberta' : 
+                                                ordem.odsStatus == 2 ? 'status-servico' : 
+                                                ordem.odsStatus == 3 ? 'status-finalizada' : 
+                                                ordem.odsStatus == 4 ? 'status-avaliacao' : 
+                                                 ordem.odsStatus == 5 ? 'status-laboratorio' :''}">
+                                <span th:text="${ordem.odsStatus == 1 ? 'Aberta' :
+                                                ordem.odsStatus == 2 ? 'Em Serviço' :
+                                                ordem.odsStatus == 3 ? 'Finalizada' :
+                                                ordem.odsStatus == 4 ? 'Em Avaliação' :
+                                                ordem.odsStatus == 5 ? 'Laboratório' : 'Desconhecido'}"></span>
+
+                            </td>
+
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Paginação -->
+<nav aria-label="Navegação de página" th:if="${totalPages > 1}">
+    <ul class="pagination justify-content-center">
+        <li class="page-item" th:classappend="${currentPage == 0} ? 'disabled'">
+            <a class="page-link"
+               th:href="@{/osAberta(page=${currentPage > 0 ? currentPage - 1 : 0}, local=${localPesquisa})}">
+                &laquo;
+            </a>
+        </li>
+        <li class="page-item" th:each="i : ${paginas}"
+            th:classappend="${i == currentPage} ? 'active' : (i == -1 ? 'disabled' : '')">
+            
+            <span class="page-link" th:if="${i == -1}">...</span>
+            
+            <a class="page-link" th:if="${i != -1}"
+            th:href="@{/osAberta(page=${i}, local=${localPesquisa})}"
+            th:text="${i + 1}"></a>
+        </li>
+        <li class="page-item" th:classappend="${currentPage == totalPages - 1} ? 'disabled'">
+            <a class="page-link"
+               th:href="@{/osAberta(page=${currentPage + 1}, local=${localPesquisa})}">
+                &raquo;
+            </a>
+        </li>
+    </ul>
+</nav>
+
+<!-- Nenhuma OS encontrada -->
+<div th:if="${ordens.empty}" class="alert alert-info mt-3">
+    Nenhuma ordem de serviço encontrada.
+</div>
+
+<footer>
+    © 2025 Prefeitura Municipal de Belford Roxo | Desenvolvido por 
+    <a href="#">
+        Secretaria Municipal de Ciência e Tecnologia
+        <img src="img/whatsapp.png" alt="Contato" style="vertical-align: middle; width: 20px; height: 20px; margin-left: 5px;">
+        (021)-98207-6967
+    </a>
+</footer>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    // Evita loop de reloads infinitos
+    if (!sessionStorage.getItem("jaRecarregado")) {
+        sessionStorage.setItem("jaRecarregado", "true");
+        setTimeout(() => {
+            location.reload();
+        }, 1000); // 1000 ms = 1 segundo
+    } else {
+        sessionStorage.removeItem("jaRecarregado");
+    }
+});
+</script>
+
+
+</body>
+</html>

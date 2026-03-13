@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Ordens de Serviço - Contatos</title>
+    <link rel="icon" href="/img/favicon.png" type="image/x-png">
+    <link rel="stylesheet" href="/css/tipoLocal-style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="/js/dropDownMenu.js" defer></script>
+</head>
+<body id="body-home">
+
+<!-- Mensagem de erro -->
+<div th:if="${erro}" class="alert alert-danger">
+    <span th:text="${erro}"></span>
+</div>
+
+<div class="main-container">
+
+    <!-- Cabeçalho -->
+    <div class="topo-centralizado">
+        <div class="header-flex">
+            <img src="/img/logoSigos.png" alt="Logo SIGOS">
+            <div class="header-textos">
+                <h1 id="titulo-home">SIGOS - SISTEMA INTEGRADO DE GESTÃO DE ORDENS DE SERVIÇO</h1>
+                <h2 id="titulo-home2">Prefeitura Municipal de Belford Roxo</h2>
+            </div>
+            <img src="/img/logoPrefeitura.png" alt="Logo Prefeitura">
+            <div class="dropdown-user-container">
+                <div class="dropdown-user">
+                    <button class="btn-secundary" onclick="toggleDropdown()">
+                        Olá, <span th:text="${nome} ?: 'Usuário'"></span> ▼
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a href="alterarSenha">Alterar Senha</a></li><br>
+                        <li><a href="/sair">Sair do Sistema</a></li>
+                    </ul>
+
+                </div>
+            </div>
+        </div>
+        <hr class="header-divider">
+    </div>
+
+    <!-- Conteúdo principal -->
+    <div class="borda-container">
+
+        <!-- Menu lateral -->
+        <div class="borda">
+            <h2 class="titulo-lateral">Menu</h2><br><br>
+            <form>
+                <div id="menu" class="menu">
+                    <div class="form-group">
+                        <button type="button" class="btn-home" onclick="location.href='/home'">Início</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Lista e busca -->
+        <div class="borda-form">
+            <div class="container mt-4">
+                <div class="header-with-search">
+                    <h1 class="titulo-form">Lista de Contatos</h1>
+
+                    <div class="search-box">
+                        <form th:action="@{/contatos}" method="get" class="search-form">
+                            <div class="input-group custom-search-group">
+                                <input type="text" class="form-control custom-search-input"
+                                       th:value="${nomePesquisa}" name="nome"
+                                       id="contatoSearch" placeholder="Digite o nome do contato..."
+                                       list="nomesContatosList" autocomplete="off">
+                                <datalist id="nomesContatosList">
+                                    <option th:each="nome : ${nomesContatosList}"
+                                            th:value="${nome}"></option>
+                                </datalist>
+                                <button class="btn custom-search-btn" type="submit">Buscar</button>
+                                <button class="btn custom-clear-btn" type="button"
+                                        onclick="window.location.href='/contatos'">Limpar</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+               <table class="table">
+                <colgroup>
+                    <col style="width: 5%;">    <!-- ID -->
+                    <col style="width: 25%;">   <!-- Nome -->
+                    <col style="width: 25%;">   <!-- Local -->
+                    <col style="width: 20%;">   <!-- Telefone -->
+                    <col style="width: 25%;">   <!-- Celular -->
+                </colgroup>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>Local</th>
+                        <th>Telefone</th>
+                        <th>Celular</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="contato : ${contatos}">
+                        <td><div class="clamp-text" th:text="${contato.usu_id}" th:title="${contato.usu_id}"></div></td>
+                        <td><div class="clamp-text" th:text="${contato.usu_nome}" th:title="${contato.usu_nome}"></div></td>
+                        <td><div class="clamp-text" th:text="${contato.loc_nome}" th:title="${contato.loc_nome}"></div></td>
+                        <td><div class="clamp-text" th:text="${contato.usu_telefone}" th:title="${contato.usu_telefone}"></div></td>
+                        <td><div class="clamp-text" th:text="${contato.usu_celular}" th:title="${contato.usu_celular}"></div></td>
+                    </tr>
+                </tbody>
+            </table>
+
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Paginação -->
+<nav aria-label="Navegação de página" th:if="${totalPages > 1}">
+    <ul class="pagination justify-content-center">
+        <li class="page-item" th:classappend="${currentPage == 0} ? 'disabled'">
+            <a class="page-link"
+               th:href="@{/contatos(page=${currentPage > 0 ? currentPage - 1 : 0}, nome=${nomePesquisa})}">
+                &laquo;
+            </a>
+        </li>
+        <li class="page-item" th:each="i : ${paginas}"
+            th:classappend="${i == currentPage} ? 'active' : (i == -1 ? 'disabled' : '')">
+            <span class="page-link" th:if="${i == -1}">...</span>
+            <a class="page-link" th:if="${i != -1}"
+               th:href="@{/contatos(page=${i}, nome=${nomePesquisa})}"
+               th:text="${i + 1}"></a>
+        </li>
+        <li class="page-item" th:classappend="${currentPage == totalPages - 1} ? 'disabled'">
+            <a class="page-link"
+               th:href="@{/contatos(page=${currentPage + 1}, nome=${nomePesquisa})}">
+                &raquo;
+            </a>
+        </li>
+    </ul>
+</nav>
+
+<footer>
+    © 2025 Prefeitura Municipal de Belford Roxo | Desenvolvido por 
+    <a href="#">
+        Secretaria Municipal de Ciência e Tecnologia
+        <img src="img/whatsapp.png" alt="Contato" style="vertical-align: middle; width: 20px; height: 20px; margin-left: 5px;">
+        (021)-98207-6967
+    </a>
+</footer>
+
+<script th:inline="javascript">
+/*<![CDATA[*/
+var sucesso = /*[[${sucesso}]]*/ null;
+/*]]>*/
+</script>
+<script src="/js/success.js" defer></script>
+
+</body>
+</html>

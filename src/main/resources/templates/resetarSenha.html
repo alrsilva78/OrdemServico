@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Ordens de Serviço - Redefinir Senha</title>
+    <link rel="icon" href="/img/favicon.png" type="image/x-png">
+    <link rel="stylesheet" href="/css/home-style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="/js/recuperarSenhaAlert.js" defer></script>
+    
+</head>
+<body id="body-home">
+
+<div class="main-container">
+
+    <!-- Cabeçalho -->
+     <div class="topo-centralizado">
+    <div class="header-flex">
+        <img src="/img/logoSigos.png" alt="Logo SIGOS">
+        <div class="header-textos">
+            <h1 id="titulo-home">SIGOS - SISTEMA INTEGRADO DE GESTÃO DE ORDENS DE SERVIÇO</h1>
+            <h2 id="titulo-home2">Prefeitura Municipal de Belford Roxo</h2>
+        </div>
+        <img src="/img/logoPrefeitura.png" alt="Logo Prefeitura">
+    </div>
+    <hr class="header-divider">
+    </div>
+
+    <!-- Container Principal (Bandeira + Formulário) -->
+    <div class="container-principal">
+        
+         <div id="video-container">
+            <video id="intro-video" autoplay muted loop playsinline>
+                <source src="/videos/intro.mp4" type="video/mp4">
+                Seu navegador não suporta vídeos HTML5.
+            </video>
+        </div>
+
+        <!-- Formulário à direita -->
+        <div class="borda-container">
+            <div class="borda-form">
+                <form method="POST" action="/resetarSenha">
+                    <div class="borda">
+                        <h2>Redefinir Senha</h2>
+                        <br /><br />
+                        
+                        <input type="hidden" name="token" th:value="${token}">
+                        
+                        <div class="form-group">
+                            <label for="novaSenha">Nova Senha:</label>
+                            <input type="password" id="novaSenha" name="novaSenha" placeholder="Nova Senha" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <button type="submit" class="btn-register">Atualizar Senha</button>
+                        </div>
+                        
+                        <!-- Seção de DEBUG (remover em produção) -->
+                        <div class="debug-section" th:if="${debugEmail}">
+                            <h3>STATUS:</h3>
+                            <p><strong>Nova senha:</strong> <span th:text="${debugNovaSenha}">-</span></p>
+                            <p><strong>Email associado:</strong> <span th:text="${debugEmail}">-</span></p>
+                            <p><strong>Status:</strong> <span th:text="${debugMensagem} ?: ${erro}">-</span></p>
+                        </div>
+                        
+                        <div class="form-group">
+                            <button type="button" class="btn-secundary" onclick="fecharPagina()">Fechar</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div> <!-- Fim de .container-principal -->
+</div> <!-- Fim de .main-container -->
+
+<footer>
+    © 2025 Prefeitura Municipal de Belford Roxo | Desenvolvido por 
+    <a href="#">
+        Secretaria Municipal de Ciência e Tecnologia
+        <img src="img/whatsapp.png" alt="Contato" style="vertical-align: middle; width: 20px; height: 20px; margin-left: 5px;">
+        (021)-98207-6967
+    </a>
+</footer>
+
+<script>
+    function fecharPagina() {
+        window.location.href = '/login'; // Redireciona para a página de login
+    }
+</script>
+
+</body>
+</html>

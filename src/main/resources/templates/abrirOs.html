@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Ordens de Serviço - Abrir Os</title>
+    <link rel="icon" href="/img/favicon.png" type="image/x-png">
+    <link rel="stylesheet" href="/css/abrirOs-style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="/js/dropDownMenu.js" defer></script>
+    <script src="/js/autoSecretaria.js" defer></script>
+    <script src="/js/inputTelefone.js" defer></script>
+    <script src="/js/patrimonioAutocomplete.js" defer></script>
+    <script src="/js/contador.js" defer></script>
+    <script src="/js/os-save.js" defer></script>
+</head>
+<body id="body-home">
+
+<!-- Mensagem de erro -->
+<div th:if="${erro}" class="alert alert-danger">
+    <span th:text="${erro}"></span>
+</div>
+
+<div class="main-container">
+
+    <!-- Cabeçalho -->
+        <div class="topo-centralizado">
+    <div class="header-flex">
+        <img src="/img/logoSigos.png" alt="Logo SIGOS">
+        <div class="header-textos">
+            <h1 id="titulo-home">SIGOS - SISTEMA INTEGRADO DE GESTÃO DE ORDENS DE SERVIÇO</h1>
+            <h2 id="titulo-home2">Prefeitura Municipal de Belford Roxo</h2>
+        </div>
+        <img src="/img/logoPrefeitura.png" alt="Logo Prefeitura">
+        
+        <!-- Menu de usuário movido para dentro do cabeçalho -->
+        <div class="dropdown-user-container">
+            <div class="dropdown-user">
+                <button class="btn-secundary" onclick="toggleDropdown()">
+                    Olá, <span th:text="${nome} ?: 'Usuário'"></span> ▼
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a href="alterarSenha">Alterar Senha</a></li><br>
+                    <li><a href="/sair">Sair do Sistema</a></li>
+                </ul>
+
+            </div>
+        </div>
+    </div>
+    <hr class="header-divider">
+    </div>
+
+    <!-- Conteúdo principal -->
+    <div class="borda-container">
+
+        <!-- Área para conteúdo dinâmico (lista, busca, etc.) -->
+        <div class="borda-form">
+    
+            <div class="search-box">
+                <form th:action="@{/abrirOs}" method="get" class="search-form">
+                    <div class="input-group custom-search-group">
+                        <input type="text" class="form-control custom-search-input"
+                               th:value="${localPesquisa}" name="local"
+                               id="localSearch" placeholder="Digite ou Selecione o local..."
+                               list="locaisList" autocomplete="off">
+                        <datalist id="locaisList">
+                            <option th:each="loc : ${locais}"
+                                    th:value="${loc}" th:text="${loc}"></option>
+                        </datalist>
+                        <button class="btn custom-clear-btn" type="button"
+                                onclick="window.location.href='/abrirOs'">Limpar</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- FORMULÁRIO PRINCIPAL COM A MODIFICAÇÃO SOLICITADA -->
+            <form id="osForm" class="needs-validation" novalidate>
+                <div class="form-group">
+                    <label for="secretaria">Secretaria:</label>
+                    <input type="text"
+                           id="secretaria"
+                           name="secretaria"
+                           placeholder="Secretaria"
+                           class="campo-secretaria"
+                           readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="patrimonio">Patrimônio:</label>
+                    <input type="text" id="patrimonio" name="patrimonio"
+                           placeholder="Selecione o Patrimônio"
+                           list="patrimonioList" required>
+                    <datalist id="patrimonioList"></datalist>
+                    <input type="hidden" id="patId" name="patId">
+                    <div id="msgPatrimonio" style="color: red; font-size: 0.9em;"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="npatrimonio">Nº do Patrimônio:</label>
+                    <input type="text" id="npatrimonio" name="npatrimonio" class="campo-desabilitado" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="tpatrimonio">Tipo de Patrimônio:</label>
+                    <input type="text" id="tpatrimonio" name="tpatrimonio" class="campo-desabilitado" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="defeitoId">Defeito Apresentado:</label>
+                    <select id="defeitoId" name="defeitoId" required>
+                        <option value="" disabled selected>Selecione…</option>
+                    </select>
+                </div>
+
+                                <!-- Defeito -->
+                <div class="form-group">
+                    <label for="ddefeito">Descreva o Defeito:</label>
+                    <textarea id="ddefeito" name="ddefeito" 
+                        placeholder="Informe o defeito" 
+                        maxlength="200" 
+                        rows="5" cols="40" 
+                        required 
+                        oninput="limitarCaracteresInput(this, 200)"
+                        style="resize: none;"></textarea>
+                    <small id="ddefeito-contador" class="text-muted">0/200 caracteres</small>
+                </div>
+
+
+                  <div class="form-group">
+                    <label for="nomeContato">Nome para Contato:</label>
+                    <input type="text" id="nomeContato" name="nomeContato" 
+                        placeholder="Informe o nome para contato" 
+                        maxlength="100" required 
+                        oninput="limitarCaracteresInput(this, 100)">
+                    <small id="nomeContato-contador" class="text-muted">0/100 caracteres</small>
+                </div>
+
+                    <div class="form-group">
+                    <label for="telefoneContato">Telefone para Contato:</label>
+                    <input type="text" id="telefoneContato" name="telefoneContato" 
+                        placeholder="Informe o telefone para contato"  required >
+                </div>
+
+
+              <div class="custom-checkbox">
+                <input type="checkbox" id="externo" name="externo" class="form-check-input">
+                <label for="externo" class="form-check-label">O chamado é externo ao Prédio da Prefeitura</label>
+                </div>
+
+                <div class="custom-checkbox">
+                <input type="checkbox" id="prioridade" name="prioridade" class="form-check-input">
+                <label for="prioridade" class="form-check-label">Tem prioridade?</label>
+                </div>
+
+                <div class="custom-checkbox position-relative">  <!-- position-relative para o invalid-feedback -->
+                <input type="checkbox" id="responsabilidade" name="responsabilidade" class="form-check-input" required>
+                <label for="responsabilidade" class="form-check-label">Eu aceito os termos de responsabilidade</label>
+                <div class="invalid-feedback">
+                    Você deve marcar esta caixa para continuar
+                </div>
+                </div>
+                <br>
+
+                <div class="form-group">
+                    <button type="submit" id="btnSalvar" class="btn btn-primary">Salvar Ordem de Serviço</button>
+                    <br>
+                    <a href="/home" class="btn btn-secondary">Voltar</a>
+                </div>
+            </form>
+            <!-- FIM DO FORMULÁRIO PRINCIPAL -->
+
+        </div>
+    </div> <!-- Fim de .borda-container -->
+</div> <!-- Fim de .main-container -->
+
+<footer>
+    © 2025 Prefeitura Municipal de Belford Roxo | Desenvolvido por 
+    <a href="#">
+        Secretaria Municipal de Ciência e Tecnologia
+        <img src="img/whatsapp.png" alt="Contato" style="vertical-align: middle; width: 20px; height: 20px; margin-left: 5px;">
+        (021)-98207-6967
+    </a>
+</footer>
+
+
+</body>
+</html>

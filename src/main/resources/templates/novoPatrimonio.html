@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Ordens de Serviço - Novo Patrimônio</title>
+    <link rel="icon" href="/img/favicon.png" type="image/x-png">
+    <link rel="stylesheet" href="/css/novoLocal-style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="/js/dropDownMenu.js" defer></script>
+    <script src="/js/btnVoltar.js" defer></script>
+    <script src="/js/novoPatrimonio.js" defer></script>
+</head>
+<body id="body-home">
+
+<!-- Mensagem de erro -->
+<div th:if="${erro}" class="alert alert-danger">
+    <span th:text="${erro}"></span>
+</div>
+
+<div class="main-container">
+
+    <!-- Cabeçalho -->
+    <div class="topo-centralizado">
+        <div class="header-flex">
+            <img src="/img/logoSigos.png" alt="Logo SIGOS">
+            <div class="header-textos">
+                <h1 id="titulo-home">SIGOS - SISTEMA INTEGRADO DE GESTÃO DE ORDENS DE SERVIÇO</h1>
+                <h2 id="titulo-home2">Prefeitura Municipal de Belford Roxo</h2>
+            </div>
+            <img src="/img/logoPrefeitura.png" alt="Logo Prefeitura">
+
+            <div class="dropdown-user-container">
+                <div class="dropdown-user">
+                    <button class="btn-secundary" onclick="toggleDropdown()">
+                        Olá, <span th:text="${nome} ?: 'Usuário'"></span> ▼
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a href="alterarSenha">Alterar Senha</a></li><br>
+                        <li><a href="/sair">Sair do Sistema</a></li>
+                    </ul>
+
+                </div>
+            </div>
+        </div>
+        <hr class="header-divider">
+    </div>
+
+    <!-- Conteúdo principal -->
+    <div class="borda-container">
+        <div class="borda-form">
+
+            <!-- Formulário Novo Patrimônio -->
+            <form id="novoPatrimonioForm" th:action="@{/salvarPatrimonio}" method="post" novalidate>
+
+                <!-- Tombo -->
+                <div class="form-group">
+                    <label for="pat_tombo">Nº do Patrimônio:</label>
+                    <input type="text" id="pat_tombo" name="pat_tombo" class="campo-longo" required>
+                </div>
+
+                <!-- Descrição -->
+                <div class="form-group">
+                    <label for="pat_descricao">Descrição:</label>
+                    <input type="text" id="pat_descricao" name="pat_descricao" class="campo-longo" required>
+                </div>
+
+                <!-- Situação -->
+                <div class="form-group">
+                    <label for="pat_situacao">Situação:</label>
+                    <select id="pat_situacao" name="pat_situacao" class="campo-longo" required>
+                        <option value="1">Ativo</option>
+                        <option value="0">Inativo</option>
+                        <option value="2">Em manutenção</option>
+                    </select>
+                </div>
+
+                <!-- Tipo de Patrimônio -->
+                <div class="form-group">
+                    <label for="tpp_id">Tipo de Patrimônio:</label>
+                    <select id="tpp_id" name="tpp_id" class="campo-longo" required>
+                        <option th:each="tipo : ${tiposPatrimonio}" 
+                                th:value="${tipo.tppId}" 
+                                th:text="${tipo.tppNome}"></option>
+                    </select>
+                </div>
+
+                <!-- Local -->
+                <div class="form-group">
+                    <label for="loc_id">Local:</label>
+                    <select id="loc_id" name="loc_id" class="campo-longo" required>
+                        <option th:each="local : ${locais}" 
+                                th:value="${local.locId}" 
+                                th:text="${local.locNome}"></option>
+                    </select>
+                </div>
+
+                <!-- Secretaria -->
+                <div class="form-group">
+                    <label for="sec_id">Secretaria:</label>
+                    <select id="sec_id" name="sec_id" class="campo-longo" required>
+                        <option th:each="sec : ${secretarias}" 
+                                th:value="${sec.secId}" 
+                                th:text="${sec.secNome}"></option>
+                    </select>
+                </div>
+
+                <!-- Botões -->
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">Salvar Patrimônio</button>
+                    <br>
+                    <a href="#" id="btnVoltar">Voltar</a>
+                </div>
+
+            </form>
+            <!-- Fim do formulário -->
+
+        </div>
+    </div>
+</div>
+
+<!-- Rodapé -->
+<footer>
+    © 2025 Prefeitura Municipal de Belford Roxo | Desenvolvido por 
+    <a href="#">
+        Secretaria Municipal de Ciência e Tecnologia
+        <img src="img/whatsapp.png" alt="Contato" style="vertical-align: middle; width: 20px; height: 20px; margin-left: 5px;">
+        (021)-98207-6967
+    </a>
+</footer>
+
+
+</body>
+</html>

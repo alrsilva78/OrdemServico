@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Ordens de Serviço - Editar Secretaria</title>
+    <link rel="icon" href="/img/favicon.png" type="image/x-png">
+    <link rel="stylesheet" href="/css/historico-style.css">
+     <link rel="stylesheet" href="/css/historico.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <script src="/js/dropDownMenu.js" defer></script>
+    <script src="/js/btnVoltar.js" defer></script>
+</head>
+<body id="body-home">
+
+<!-- Mensagem de erro -->
+<div th:if="${erro}" class="alert alert-danger">
+    <span th:text="${erro}"></span>
+</div>
+
+<div class="main-container">
+
+    <!-- Cabeçalho -->
+    <div class="topo-centralizado">
+        <div class="header-flex">
+            <img src="/img/logoSigos.png" alt="Logo SIGOS">
+            <div class="header-textos">
+                <h1 id="titulo-home">SIGOS - SISTEMA INTEGRADO DE GESTÃO DE ORDENS DE SERVIÇO</h1>
+                <h2 id="titulo-home2">Prefeitura Municipal de Belford Roxo</h2>
+            </div>
+            <img src="/img/logoPrefeitura.png" alt="Logo Prefeitura">
+
+            <div class="dropdown-user-container">
+                <div class="dropdown-user">
+                    <button class="btn-secundary" onclick="toggleDropdown()">
+                        Olá, <span th:text="${nome} ?: 'Usuário'"></span> ▼
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a href="alterarSenha">Alterar Senha</a></li><br>
+                        <li><a href="/sair">Sair do Sistema</a></li>
+                    </ul>
+
+                </div>
+            </div>
+        </div>
+        <hr class="header-divider">
+    </div>
+
+    <!-- Conteúdo principal -->
+    <div class="borda-container">
+        <div class="borda-form">
+            <div class="historico-container">
+
+    <div>
+    <h2>Histórico da OS: <span th:text="${ordem.odsId}"></span></h2>
+    
+    <!-- Informações Gerais -->
+    <div class="historico-section">
+        <h3>Informações Gerais</h3>
+        <p><strong>Data da Abertura:</strong> <span th:text="${#temporals.format(ordem.odsDataAbertura, 'dd/MM/yyyy HH:mm:ss')}"></span></p>
+     <p>
+    <strong>Status:</strong>
+    <span th:text="
+        ${ordem.odsStatus == 1 ? 'Aberta' :
+         ordem.odsStatus == 2 ? 'Em serviço' :
+         ordem.odsStatus == 3 ? 'Finalizada' :
+         ordem.odsStatus == 4 ? 'Em avaliação' :
+         ordem.odsStatus == 5 ? 'Em laboratório' :
+         'Status desconhecido'}
+    ">
+    </span>
+</p>
+
+        <p><strong>Prioridade:</strong> <span th:text="${ordem.prioridade ? 'SIM' : 'NÃO'}"></span></p>
+        <p><strong>Externo:</strong> <span th:text="${ordem.externo ? 'SIM' : 'NÃO'}"></span></p>
+    </div>
+
+    <!-- Patrimônio -->
+    <div class="historico-section">
+        <h3>Patrimônio</h3>
+        <p><strong>ID do Patrimônio:</strong> <span th:text="${ordem.patId}"></span></p>
+        <p><strong>Descrição:</strong> <span th:text="${ordem.patDescricao}"></span></p>
+        <p><strong>Nº do Patrimônio:</strong> <span th:text="${ordem.patTombo}"></span></p>
+        <p><strong>Tipo:</strong> <span th:text="${ordem.tpp_nome}"></span></p>
+    </div>
+
+    <!-- Localização -->
+    <div class="historico-section">
+        <h3>Localização</h3>
+        <p><strong>Local:</strong> <span th:text="${ordem.locNome}"></span></p>
+        <p><strong>Endereço:</strong> <span th:text="${ordem.locEndereco}"></span></p>
+        <p><strong>Secretaria:</strong> <span th:text="${ordem.secNome}"></span></p>
+    </div>
+
+    <!-- Defeito -->
+    <div class="historico-section">
+        <h3>Defeito</h3>
+        <p><strong>Tipo de Defeito:</strong> <span th:text="${ordem.defNome}"></span></p>
+        <p><strong>Descrição do Defeito:</strong> <span th:text="${ordem.odsDescricaoDefeito}"></span></p>
+    </div>
+
+    <!-- Responsáveis -->
+    <div class="historico-section">
+        <h3>Responsáveis</h3>
+        <p><strong>Abertura por:</strong> <span th:text="${ordem.usuNomeAbertura}"></span></p>
+        <p><strong>Celular:</strong> <span th:text="${ordem.usu_celular}"></span></p>
+        <p><strong>Técnico Responsável:</strong> <span th:text="${ordem.tecNome}"></span></p>
+        <p><strong>Técnico Laboratório:</strong> <span th:text="${ordem.tecLab}"></span></p>
+    </div>
+
+    <!-- Contato -->
+    <div class="historico-section">
+        <h3>Contato</h3>
+        <p><strong>Nome do Contato:</strong> <span th:text="${ordem.ods_nome_contato}"></span></p>
+        <p><strong>Contato:</strong> <span th:text="${ordem.ods_contato}"></span></p>
+    </div>
+
+    <!-- Serviço Realizado -->
+    <div class="historico-section">
+        <h3>Serviço Realizado</h3>
+        <p><strong>Descrição do Serviço:</strong> <span th:text="${ordem.odsDescricaoServico}"></span></p>
+        <p><strong>Solucionada:</strong> <span th:text="${ordem.odsSolucionada != null ? (ordem.odsSolucionada == 1 ? 'SIM' : 'NÃO') : 'N/A'}"></span></p>
+      <!-- Caso seja NULL ou 9 -->
+ <p><strong>Avaliação:</strong></p>
+    <span th:if="${ordem.odsAvaliacaoServico == null or ordem.odsAvaliacaoServico == 9}">
+    <em>Não avaliado</em>
+</span>
+
+<!-- Caso seja de 1 a 5 -->
+<span th:if="${ordem.odsAvaliacaoServico != null 
+              and ordem.odsAvaliacaoServico >= 1 
+              and ordem.odsAvaliacaoServico <= 5}">
+    <span th:each="i : ${#numbers.sequence(1, ordem.odsAvaliacaoServico)}">
+        ⭐
+    </span>
+</span>
+    </div>
+
+    <!-- Laboratório -->
+    <div class="historico-section">
+        <h3>Laboratório</h3>
+        <p><strong>Entrada no Laboratório:</strong> <span th:if="${ordem.ods_data_ent_lab}" th:text="${#temporals.format(ordem.ods_data_ent_lab, 'dd/MM/yyyy HH:mm:ss')}"></span></p>
+        <p><strong>Saída do Laboratório:</strong> <span th:if="${ordem.ods_data_saida_lab}" th:text="${#temporals.format(ordem.ods_data_saida_lab, 'dd/MM/yyyy HH:mm:ss')}"></span></p>
+        <p><strong>Descrição do Laboratório:</strong> <span th:text="${ordem.ods_descricao_lab}"></span></p>
+    </div>
+
+    <!-- Datas Importantes -->
+    <div class="historico-section">
+        <h3>Datas Importantes</h3>
+        <p><strong>Data de Fechamento:</strong> <span th:if="${ordem.odsDataFechamento}" th:text="${#temporals.format(ordem.odsDataFechamento, 'dd/MM/yyyy HH:mm:ss')}"></span></p>
+        <p><strong>Data de Avaliação:</strong> <span th:if="${ordem.ods_data_aval}" th:text="${#temporals.format(ordem.ods_data_aval, 'dd/MM/yyyy HH:mm:ss')}"></span></p>
+        <p><strong>Fechamento por:</strong> <span th:text="${ordem.usuIdFechamento}"></span></p>
+    </div>
+
+    <!-- IDs de Referência -->
+    <div class="historico-section">
+        <h3>IDs de Referência</h3>
+        <p><strong>ID Defeito:</strong> <span th:text="${ordem.defId}"></span></p>
+        <p><strong>ID Técnico Resp:</strong> <span th:text="${ordem.usuIdTecResp}"></span></p>
+        <p><strong>ID Laboratório:</strong> <span th:text="${ordem.usu_id_laboratorio}"></span></p>
+    </div>
+</div>
+</div>
+            <a href="#" id="btnVoltar">Voltar</a>
+
+           
+        </div>
+        </div>
+    </div>
+</div>
+
+<!-- Rodapé -->
+<footer>
+    © 2025 Prefeitura Municipal de Belford Roxo | Desenvolvido por 
+    <a href="#">
+        Secretaria Municipal de Ciência e Tecnologia
+        <img src="img/whatsapp.png" alt="Contato" style="vertical-align: middle; width: 20px; height: 20px; margin-left: 5px;">
+        (021)-98207-6967
+    </a>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Ordens de Serviço - Locais</title>
+    <link rel="icon" href="/img/favicon.png" type="image/x-png">
+    <link rel="stylesheet" href="/css/os-style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="/js/dropDownMenu.js" defer></script>
+    <script src="/js/menu-dinamico.js" defer></script>
+   
+    
+</head>
+<body id="body-home">
+
+<!-- Mensagem de erro -->
+<div th:if="${erro}" class="alert alert-danger">
+    <span th:text="${erro}"></span>
+</div>
+
+<div class="main-container">
+
+      <!-- Cabeçalho -->
+        <div class="topo-centralizado">
+    <div class="header-flex">
+        <img src="/img/logoSigos.png" alt="Logo SIGOS">
+        <div class="header-textos">
+            <h1 id="titulo-home">SIGOS - SISTEMA INTEGRADO DE GESTÃO DE ORDENS DE SERVIÇO</h1>
+            <h2 id="titulo-home2">Prefeitura Municipal de Belford Roxo</h2>
+        </div>
+        <img src="/img/logoPrefeitura.png" alt="Logo Prefeitura">
+        
+        <!-- Menu de usuário movido para dentro do cabeçalho -->
+        <div class="dropdown-user-container">
+            <div class="dropdown-user">
+                <button class="btn-secundary" onclick="toggleDropdown()">
+                    Olá, <span th:text="${nome} ?: 'Usuário'"></span> ▼
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a href="alterarSenha">Alterar Senha</a></li><br><br>
+                    <li><a href="/sair">Sair do Sistema</a></li>
+                </ul>
+
+            </div>
+        </div>
+    </div>
+    <hr class="header-divider">
+    </div>
+
+    <!-- Conteúdo principal -->
+    <div class="borda-container">
+
+        <!-- Menu lateral -->
+        <div class="borda">
+            <h2 class="titulo-lateral">Menu</h2><br><br>
+            <form>
+        <div id="menu" class="menu">
+            <div class="form-group">
+                <button type="button" class="btn-home selecionado" onclick="location.href='/locais'"
+                th:disabled="${(nivel != 1 and nivel != 2) or ativo != 1}">Locais</button>
+            </div><br>
+            <div class="form-group">
+                <button type="button" class="btn-home" onclick="location.href='/tipoLocal'"
+                th:disabled="${(nivel != 1 and nivel != 2) or ativo != 1}">Tipo Locais</button>
+            </div><br>
+            <div class="form-group">
+                <button type="button" class="btn-home" onclick="location.href='/secretarias'"
+                th:disabled="${(nivel != 1 and nivel != 2) or ativo != 1}">Secretarias</button>
+            </div><br>
+             <div class="form-group">
+                <button type="button" class="btn-home" onclick="location.href='/home'">Início</button>
+            </div>
+        </div>
+            </form>
+        </div>
+
+        <!-- Lista e busca -->
+        <div class="borda-form">
+            <div class="container mt-4">
+                <div class="header-with-search">
+                    <h1 class="titulo-form">Lista de Locais</h1>
+
+                    <div class="search-box">
+                       <form th:action="@{/locais}" method="get" class="search-form">
+                            <div class="input-group custom-search-group">
+                                <input type="text" class="form-control custom-search-input"
+                                    th:value="${localPesquisa}" name="local"
+                                    id="localSearch" placeholder="Digite o local..."
+                                    list="locaisList" autocomplete="off">
+                                <datalist id="locaisList">
+                                    <option th:each="nome : ${locaisList}"
+                                            th:value="${nome}"></option>
+                                </datalist>
+                                <button class="btn custom-search-btn" type="submit">Buscar</button>
+                                <button class="btn custom-clear-btn" type="button"
+                                        onclick="window.location.href='/locais'">Limpar</button>
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+     <div class="form-group">
+        <button type="button" 
+                class="btn-novoLocal" 
+                onclick="location.href='/novoLocal'"
+                th:disabled="${(nivel != 1 and nivel != 2) or ativo != 1}">Novo Local</button>
+    </div>
+                <table class="table">
+    <thead>
+        <tr>
+            <th>Ações</th>
+            <th>Id</th>
+            <th>Nome</th>
+            <th>Diretoria</th>
+            <th>Endereço</th>
+            <th>Telefone</th>
+            <th>Celular</th>
+            <th>Secretaria</th>
+            <th>Tipo Local</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="local : ${locais}">
+            <td class="acoes">
+                <!-- Exemplo de botões (modifique conforme sua necessidade) -->
+                <button class="btn-acao" title="Editar"
+                        th:onclick="'location.href=\'/editarLocal/' + ${local.loc_id} + '\''"
+                        th:disabled="${(nivel != 1 and nivel != 2) or ativo != 1}">
+                    <img src="/img/editar.png" alt="Editar">
+                </button>
+            </td>
+            <td><div class="clamp-text" th:text="${local.loc_id}" th:title="${local.loc_id}"></div></td>
+            <td><div class="clamp-text" th:text="${local.loc_nome}" th:title="${local.loc_nome}"></div></td>
+            <td><div class="clamp-text" th:text="${local.loc_diretoria}" th:title="${local.loc_diretoria}"></div></td>
+            <td><div class="clamp-text" th:text="${local.loc_endereco}" th:title="${local.loc_endereco}"></div></td>
+            <td><div class="clamp-text" th:text="${local.loc_telefone}" th:title="${local.loc_telefone}"></div></td>
+            <td><div class="clamp-text" th:text="${local.loc_celular}" th:title="${local.loc_celular}"></div></td>
+            <td><div class="clamp-text" th:text="${local.secNome}" th:title="${local.secNome}"></div></td>
+            <td><div class="clamp-text" th:text="${local.tplNome}" th:title="${local.tplNome}"></div></td>
+
+        </tr>
+    </tbody>
+</table>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Paginação -->
+<nav aria-label="Navegação de página" th:if="${totalPages > 1}">
+    <ul class="pagination justify-content-center">
+        <li class="page-item" th:classappend="${currentPage == 0} ? 'disabled'">
+            <a class="page-link"
+               th:href="@{/locais(page=${currentPage > 0 ? currentPage - 1 : 0}, local=${localPesquisa})}">
+                &laquo;
+            </a>
+        </li>
+        <li class="page-item" th:each="i : ${paginas}"
+            th:classappend="${i == currentPage} ? 'active' : (i == -1 ? 'disabled' : '')">
+            
+            <span class="page-link" th:if="${i == -1}">...</span>
+            
+            <a class="page-link" th:if="${i != -1}"
+            th:href="@{/locais(page=${i}, local=${localPesquisa})}"
+            th:text="${i + 1}"></a>
+        </li>
+
+        <li class="page-item" th:classappend="${currentPage == totalPages - 1} ? 'disabled'">
+            <a class="page-link"
+               th:href="@{/locais(page=${currentPage + 1}, local=${localPesquisa})}">
+                &raquo;
+            </a>
+        </li>
+    </ul>
+</nav>
+<footer>
+    © 2025 Prefeitura Municipal de Belford Roxo | Desenvolvido por 
+    <a href="#">
+        Secretaria Municipal de Ciência e Tecnologia
+        <img src="img/whatsapp.png" alt="Contato" style="vertical-align: middle; width: 20px; height: 20px; margin-left: 5px;">
+        (021)-98207-6967
+    </a>
+</footer>
+
+<script th:inline="javascript">
+/*<![CDATA[*/
+var sucesso = /*[[${sucesso}]]*/ null;
+/*]]>*/
+</script>
+<script src="/js/success.js" defer></script>
+
+</body>
+</html>

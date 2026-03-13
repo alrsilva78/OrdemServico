@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Ordens de Serviço - Atender OS (Laboratório)</title>
+    <link rel="icon" href="/img/favicon.png" type="image/x-png">
+    <link rel="stylesheet" href="/css/abrirOs-style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="/js/dropDownMenu.js" defer></script>
+    <script src="/js/btnVoltar.js" defer></script>
+    <script src="/js/alertasSwal.js" defer></script>
+    <script src="/js/limiteLinhas.js" defer></script>
+</head>
+<body id="body-home">
+
+<div th:if="${erro}" class="alert alert-danger">
+    <span th:text="${erro}"></span>
+</div>
+
+<div class="main-container">
+    <div class="topo-centralizado">
+        <div class="header-flex">
+            <img src="/img/logoSigos.png" alt="Logo SIGOS">
+            <div class="header-textos">
+                <h1 id="titulo-home">SIGOS - SISTEMA INTEGRADO DE GESTÃO DE ORDENS DE SERVIÇO</h1>
+                <h2 id="titulo-home2">Prefeitura Municipal de Belford Roxo</h2>
+            </div>
+            <img src="/img/logoPrefeitura.png" alt="Logo Prefeitura">
+            
+            <div class="dropdown-user-container">
+                <div class="dropdown-user">
+                    <button class="btn-secundary" onclick="toggleDropdown()">
+                        Olá, <span th:text="${nome} ?: 'Usuário'"></span> ▼
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a href="alterarSenha">Alterar Senha</a></li><br>
+                        <li><a href="/sair">Sair do Sistema</a></li>
+                    </ul>
+
+                </div>
+            </div>
+        </div>
+        <hr class="header-divider">
+    </div>
+
+    <div class="borda-container">
+        <div class="borda-form">
+            <!-- CORREÇÃO: action aponta para /atenderOsLab sem o ID no path -->
+            <form id="osFormAtender" th:action="@{/atenderOsLab}" th:object="${ordemDTO}" method="post" novalidate>
+
+                <!-- REMOVER campo duplicado - manter apenas o hidden -->
+                <input type="hidden" th:field="*{odsId}" />
+
+                <div class="form-group">
+                    <label for="locNome">Local:</label>
+                    <input type="text" id="locNome" name="locNome" th:field="*{locNome}" class="campo-locNome" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="secretaria">Secretaria:</label>
+                    <input type="text" id="secretaria" name="secretaria" class="campo-secretaria" readonly
+                           th:value="*{secNome}">
+                </div>
+
+                <div class="form-group">
+                    <label for="patrimonio">Patrimônio:</label>
+                    <input type="text" id="patrimonio" name="patrimonio"
+                           th:value="*{patDescricao}" list="patrimonioList" class="campo-patrimonio" readonly>
+                    <input type="hidden" id="patId" name="patId" th:field="*{patId}">
+                </div>
+
+                <div class="form-group">
+                    <label>Defeito Apresentado:</label>
+                    <input type="text" th:value="${ordemDTO.defNome}" class="campo-defeito-apresentado" readonly />
+                    <input type="hidden" name="defId" th:value="${ordemDTO.defId}" />
+                </div>
+
+                <div class="form-group">
+                    <label for="ddefeito">Descreva o Defeito:</label>
+                    <input type="text" id="ddefeito" name="odsDescricaoDefeito"
+                           th:field="*{odsDescricaoDefeito}" class="campo-descreva-defeito" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="usuIdTecResp">Técnico Responsável:</label>
+                    <span th:each="t : ${tecnicos}" 
+                          th:if="${t.usuId == ordemDTO.usuIdTecResp}" 
+                          th:text="${t.usuNome}" class="campo-tecnicoResponsavel"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="deservico">Serviço Realizado:</label>
+                    <textarea id="deservico" name="odsDescricaoServico" 
+                              th:field="*{odsDescricaoServico}" 
+                              rows="5" cols="40"
+                              style="resize: none;"
+                              oninput="limitarLinhasVisuais(this, 5)" class="campo-descricaoServico" readonly></textarea>
+                </div>
+
+                   <div class="form-group">
+                    <label for="usuIdTecResp">Técnico Laboratório:</label>
+                    <span th:each="t : ${tecnicos}" 
+                            th:if="${t.usuId == ordemDTO.usu_id_laboratorio}" 
+                            th:text="${t.usuNome.toUpperCase()}" 
+                            class="campo-tecnicoLaboraorio">
+                    </span>
+                    <span th:if="${ordemDTO.usu_id_laboratorio == null or #lists.isEmpty(tecnicos)}" class="campo-tecnicoLaboraorio">
+                            NENHUM TÉCNICO
+                    </span>
+                    </div>
+
+            <!-- Serviço realizado no Laboratório -->
+            <div class="form-group">
+                <label for="ods_descricao_lab">Serviço realizado no Laboratório:</label>
+                <textarea id="ods_descricao_lab"
+                        name="ods_descricao_lab"
+                        th:field="*{ods_descricao_lab}"
+                        rows="5" cols="40" maxlength="100"
+                        oninput="limitarCaracteresInput(this, 100)"
+                        style="resize: none;"
+                        readonly class="campo-servLab"></textarea>
+            </div>
+
+                <br>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">Por em Avaliação</button>
+                </div>
+                
+                <div class="form-group">
+                    <a href="#" id="btnVoltar">Voltar</a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<footer>
+    © 2025 Prefeitura Municipal de Belford Roxo | Desenvolvido por 
+    <a href="#">
+        Secretaria Municipal de Ciência e Tecnologia
+        <img src="img/whatsapp.png" alt="Contato" style="vertical-align: middle; width: 20px; height: 20px; margin-left: 5px;">
+        (021)-98207-6967
+    </a>
+</footer>
+
+</body>
+</html>

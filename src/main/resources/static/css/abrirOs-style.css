@@ -1,0 +1,1039 @@
+/* ESTILOS GLOBAIS */
+html, body {
+    font-family: Arial, sans-serif;
+    background-color: white;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 100vh;
+    overflow: auto;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.main-container {
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 0;
+    gap: 0;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+/* CONTAINERS E ESTRUTURA */
+.container-principal {
+    display: flex;
+    width: 100vw;
+    min-height: calc(100vh - 200px);
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    padding-bottom: 30px;
+    align-items: stretch;
+}
+
+.bandeira-container {
+    flex: 0 0 60%;
+    position: relative;
+    overflow: hidden;
+    max-height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.bandeira-img {
+    width: auto;
+    height: 100%;
+    min-width: 100%;
+    object-fit: cover;
+    object-position: left center;
+    position: absolute;
+    left: 0;
+}
+
+.borda-container {
+    flex: 1;
+    min-width: 40%;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background: white;
+}
+
+/* FORMULÁRIO */
+.borda-form {
+    width: 100%;
+    max-width: 500px;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    padding: 20px;
+    background: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    margin-top: 0;
+    margin-bottom: 10px;
+    position: relative;
+    top: -100px;
+    line-height: 1.2;
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 15px;
+}
+
+.form-group {
+    margin-bottom: 8px;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.form-group select,
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"] {
+    width: 100%;
+    max-width: 350px;
+    padding: 8px 10px;
+    font-size: 16px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    text-align: left;
+}
+
+input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+input:focus {
+    background-color: yellow;
+    outline: none;
+    border: 1px solid #ffa500;
+}
+
+/* BOTÕES */
+button {
+    background-color: rgba(0, 123, 255, 0.7);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    text-align: center;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    width: 100%;
+}
+
+button:hover {
+    transform: scale(1.1);
+    background-color: rgba(0, 86, 179, 1);
+}
+
+/* TABELA */
+.borda-form table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-family: Arial, sans-serif;
+    font-size: 0.8rem;
+}
+
+.borda-form table thead th,
+.borda-form table tbody td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: center;
+}
+
+.borda-form table thead th {
+    background-color: #007BFF;
+    color: white;
+    text-transform: uppercase;
+}
+
+.borda-form table tbody tr:nth-child(odd) {
+    background-color: #fff;
+}
+
+.borda-form table tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.borda-form table tbody tr:hover {
+    background-color: #e0f3ff;
+}
+
+.borda-form p, 
+.borda-form li, 
+.borda-form td {
+    line-height: 1.3;
+}
+
+.borda-form p {
+    margin-bottom: 8px;
+}
+
+/* STATUS */
+.status-aberta {
+    background-color: green;
+    color: white;
+    padding: 5px;
+    border-radius: 4px;
+}
+
+.status-servico {
+    background-color: blue;
+    color: white;
+    padding: 5px;
+    border-radius: 4px;
+}
+
+.status-avaliacao {
+    background-color: rgb(192, 232, 13);
+    color: black;
+    padding: 5px;
+    border-radius: 4px;
+}
+
+.status-finalizada {
+    background-color: red;
+    color: white;
+    padding: 5px;
+    border-radius: 4px;
+}
+
+/* CLAMP DE TEXTO */
+.clamp-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.2em;
+    max-height: 2.4em;
+    white-space: normal;
+    cursor: help;
+}
+
+/* AÇÕES */
+.borda-form .acoes {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.borda-form .btn-acao {
+    background: none;
+    border: none;
+    padding: 0 4px;
+    cursor: pointer;
+}
+
+.borda-form .btn-acao img {
+    width: 16px;
+    height: 16px;
+}
+
+/* DROPDOWN */
+.dropdown-user {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+.dropdown-menu {
+    display: none;
+}
+
+.dropdown-menu.show {
+    display: block;
+}
+
+.dropdown-item {
+    text-decoration: none;
+    padding: 8px 16px;
+    display: block;
+}
+
+.dropdown-item:hover {
+    background-color: #f1f1f1;
+}
+
+/* CHECKBOXES */
+.custom-checkbox {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+    padding-left: 0;
+    position: relative;
+}
+
+.custom-checkbox .form-check-input {
+    margin-top: 0.25rem;
+    margin-right: 0.5rem;
+    float: none;
+    width: 16px;
+    height: 16px;
+}
+
+.custom-checkbox .form-check-label {
+    margin-left: 0;
+    display: inline;
+}
+
+.custom-checkbox .invalid-feedback {
+    position: absolute;
+    left: 1.5rem;
+    bottom: -1.25rem;
+}
+
+.error-msg {
+    color: #dc3545;
+    font-size: 0.875em;
+    margin-top: 4px;
+    width: 100%;
+}
+
+/* FEEDBACK */
+.invalid-feedback {
+    display: none;
+    color: #dc3545;
+    font-size: 0.875em;
+    margin-top: 0.25rem;
+}
+
+.form-check-input:invalid ~ .invalid-feedback {
+    display: block;
+}
+
+.form-check-input:invalid {
+    border-color: #dc3545;
+}
+
+/* CAMPOS DESABILITADOS */
+.campo-secretaria,
+.campo-desabilitado {
+    background-color: #f2f2f2;
+    color: #555;
+    cursor: not-allowed;
+}
+.campo-locNome,
+.campo-desabilitado {
+    background-color: #f2f2f2;
+    color: #555;
+    cursor: not-allowed;
+}
+.campo-odsId,
+.campo-desabilitado {
+    background-color: #f2f2f2;
+    color: #555;
+    cursor: not-allowed;
+}
+.campo-patrimonio,
+.campo-desabilitado {
+    background-color: #f2f2f2;
+    color: #555;
+    cursor: not-allowed;
+}
+.campo-defeito-apresentado,
+.campo-desabilitado {
+    background-color: #f2f2f2;
+    color: #555;
+    cursor: not-allowed;
+}
+.campo-descreva-defeito,
+.campo-desabilitado {
+    background-color: #f2f2f2;
+    color: #555;
+    cursor: not-allowed;
+}
+
+.campo-tecnico,
+.campo-desabilitado {
+    background-color: #f2f2f2;
+    color: #555;
+    cursor: not-allowed;
+}
+.campo-tecnicoResponsavel,
+.campo-desabilitado {
+    background-color: #f2f2f2;
+    color: #555;
+    cursor: not-allowed;
+}
+
+.campo-tecnicoLaboraorio,
+.campo-desabilitado {
+    background-color: #f2f2f2;
+    color: #555;
+    cursor: not-allowed;
+}
+
+.campo-servicoRealizado,
+.campo-desabilitado {
+    background-color: #f2f2f2;
+    color: #555;
+    cursor: not-allowed;
+}
+
+.campo-descricaoServico,
+.campo-desabilitado {
+    background-color: #f2f2f2;
+    color: #555;
+    cursor: not-allowed;
+}
+
+.campo-desabilitado,
+.campo-desabilitado:read-only {
+    background-color: #f2f2f2; 
+    color: #555;               
+    cursor: not-allowed;      
+}
+
+.campo-servLab,
+.campo-desabilitado:read-only {
+    background-color: #f2f2f2; 
+    color: #555;               
+    cursor: not-allowed;      
+}
+
+
+
+
+/* LOGOS */
+.img-logo {
+    position: absolute;
+    top: 120px;
+    left: 230px;
+    width: 160px;
+    height: auto;
+    z-index: 10;
+}
+
+.img-logo2 {
+    position: absolute;
+    top: 10px;
+    left: 520px;
+    width: 100px;
+    height: auto;
+    z-index: 10;
+}
+
+.sub-titulo {
+    position: absolute;
+    top: 40px;
+    left: 180px;
+}
+
+/* BOTÕES COM ÍCONES */
+.btn-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.btn-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 10px;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+    width: 120px;
+    transition: background-color 0.2s;
+}
+
+.btn-icon:hover {
+    background-color: transparent;
+}
+
+.btn-icon:hover .icon-img {
+    transform: scale(1.1);
+}
+
+.icon-img {
+    display: block;
+    width: 100px;
+    height: 100px;
+    margin-bottom: 5px;
+    object-fit: contain;
+    transition: transform 0.2s ease;
+}
+
+.icon-label {
+    font-size: 14px;
+    text-align: center;
+    color: #333;
+}
+
+/* BARRA DE PESQUISA */
+.header-with-search {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.search-box {
+    flex: 1;
+    min-width: 400px;
+    max-width: 800px;
+    margin-left: 20px;
+    margin-top: 20px;
+}
+
+.custom-search-group {
+    display: flex;
+    width: 100%;
+}
+
+.custom-search-input {
+    flex: 5;
+    padding: 12px 20px;
+    height: 46px;
+    font-size: 1.1rem;
+    border: 2px solid #007BFF;
+    border-radius: 6px 0 0 6px;
+    transition: all 0.3s ease;
+}
+
+.custom-search-input:focus {
+    border-color: #0056b3;
+    box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.2);
+    outline: none;
+}
+
+.custom-search-btn, .custom-clear-btn {
+    flex: 1;
+    padding: 0 15px;
+    height: 46px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.custom-search-btn {
+    background-color: #007BFF;
+    color: white;
+    border: 2px solid #007BFF;
+    border-left: none;
+    border-radius: 0;
+}
+
+.custom-clear-btn {
+    background-color: white;
+    color: #007BFF;
+    border: 2px solid #007BFF;
+    border-left: none;
+    border-radius: 0 6px 6px 0;
+}
+
+.custom-search-btn:hover {
+    background-color: #0056b3;
+    border-color: #0056b3;
+}
+
+.custom-clear-btn:hover {
+    background-color: #f8f9fa;
+}
+
+/* RODAPÉ */
+footer {
+    flex-shrink: 0;
+    background-color: #000;
+    color: #fff;
+    padding: 15px;
+    text-align: center;
+    font-size: 14px;
+    width: 100%;
+    z-index: 100;
+    margin-top: 5px;
+}
+
+/* TOPO */
+.topo-centralizado {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.header-flex {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.header-textos {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+#titulo-home {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 0;
+    white-space: nowrap;
+    color: #333;
+}
+
+#titulo-home2 {
+    font-size: 18px;
+    margin: 5px 0 0 0;
+    color: #555;
+}
+
+.header-divider {
+    width: 100%;
+    max-width: 1200px;
+    margin: 15px auto;
+    border: 1px solid #ddd;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 992px) {
+    .container-principal {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .bandeira-container {
+        flex: 0 0 300px;
+        width: 100%;
+    }
+
+    .borda-container {
+        min-width: 100%;
+        padding: 30px 20px;
+    }
+
+    .bandeira-img {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+}
+
+@media (max-width: 768px) {
+    .content-container {
+        padding: 10px;
+    }
+
+    .header-flex {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    #titulo-home {
+        white-space: normal;
+        text-align: center;
+        font-size: 20px;
+    }
+
+    #titulo-home2 {
+        font-size: 16px;
+    }
+
+    .btn-row {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+/***************************************/
+
+/* Garante que o cabeçalho ocupe altura real */
+.topo-centralizado {
+    width: 100%;
+    padding: 20px 10px;
+    background-color: white;
+    z-index: 1;
+    position: relative; /* importante para manter o fluxo normal */
+}
+
+/* Espaço entre cabeçalho e conteúdo */
+.borda-container {
+    margin-top: 20px; /* ou mais, se necessário */
+}
+
+/**************************************/
+
+footer a {
+    color: white !important;
+    text-decoration: none;
+}
+
+footer a:visited {
+    color: white !important;
+}
+
+/****************************************/
+
+/* CORREÇÃO PARA CONTEÚDO NÃO CORTADO */
+html {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Usar viewport height como mínimo */
+    margin: 0;
+}
+
+.main-container {
+    flex: 1 0 auto; /* Permite crescer mas não encolher */
+    width: 100%;
+    padding-bottom: 20px; /* Espaço extra no final */
+}
+
+.container-principal {
+    min-height: calc(100vh - 250px); /* Ajuste conforme necessário */
+    box-sizing: border-box;
+}
+
+.borda-container {
+    padding-bottom: 30px; /* Espaço extra no container do formulário */
+}
+
+.borda-form {
+    position: relative;
+    top: 0;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+footer {
+    flex-shrink: 0;
+    width: 100%;
+}
+
+/* AJUSTES PARA TELAS PEQUENAS */
+@media (max-width: 992px) {
+    .container-principal {
+        min-height: auto;
+    }
+    
+    .borda-container {
+        padding: 20px 15px 40px; /* Mais padding na parte inferior */
+    }
+}
+
+@media (max-width: 576px) {
+    .main-container {
+        padding-bottom: 15px;
+    }
+    
+    .borda-form {
+        margin-top: 10px;
+        margin-bottom: 30px;
+    }
+    
+    .borda-container {
+        padding: 15px 10px 30px;
+    }
+}
+
+/**************************************/
+
+        .dropdown-fixed {
+            position: absolute;  /* Fixo na janela */
+            top: 20px;       /* Distância do topo */
+            right: 20px;     /* Distância da direita */
+            z-index: 1000;   /* Sobre outros elementos */
+        }   
+
+/*****************************************/
+
+/* REMOVA ESTAS PROPRIEDADES CONFLITANTES */
+.borda-form {
+    /* Remova estas linhas que causam problemas: */
+    top: -100px;
+    min-height: 500px;
+    position: relative;
+}
+
+/* ADICIONE ESTES NOVOS ESTILOS */
+.topo-centralizado {
+    margin-bottom: 0 !important; /* Remove margem inferior */
+    padding-bottom: 0 !important;
+    padding-top: 5px;
+}
+
+.header-flex {
+    margin-bottom: 5px; /* Espaço mínimo abaixo do título */
+}
+
+.borda-container {
+    padding-top: 10px !important; /* Reduz padding superior */
+    align-items: center !important; /* Centraliza verticalmente */
+}
+
+.borda-form {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding-top: 15px; /* Mantém padding interno */
+    padding-bottom: 15px;
+    top: 0 !important;
+    min-height: auto; /* Altura se ajusta ao conteúdo */
+}
+
+/* AJUSTES PARA TELAS PEQUENAS */
+@media (max-width: 992px) {
+    .borda-container {
+        padding-top: 5px !important;
+    }
+    
+    .borda-form {
+        padding: 10px;
+    }
+}
+
+@media (max-width: 576px) {
+    .header-flex {
+        margin-bottom: 2px;
+    }
+    
+    .borda-form {
+        padding: 8px;
+    }
+}
+
+/************************************/
+
+/* ESTILO ORIGINAL PARA DESKTOP */
+.search-box {
+    flex: 1;
+    min-width: 400px;
+    max-width: 800px;
+    margin-left: 20px;
+    margin-top: 20px;
+}
+
+.custom-search-group {
+    display: flex;
+    width: 100%;
+}
+
+.custom-search-input {
+    flex: 5;
+    padding: 12px 20px;
+    height: 46px;
+    font-size: 1.1rem;
+    border: 2px solid #007BFF;
+    border-radius: 6px 0 0 6px;
+    transition: all 0.3s ease;
+}
+
+.custom-clear-btn {
+    flex: 1;
+    padding: 0 15px;
+    height: 46px;
+    font-size: 0.9rem;
+    background-color: white;
+    color: #007BFF;
+    border: 2px solid #007BFF;
+    border-left: none;
+    border-radius: 0 6px 6px 0;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+/* AJUSTES APENAS PARA MOBILE */
+@media (max-width: 768px) {
+    .search-box {
+        min-width: 300px; /* Reduz um pouco a largura mínima */
+        margin-left: 10px;
+        margin-top: 10px;
+    }
+    
+    .custom-search-input {
+        padding: 10px 15px; /* Reduz um pouco o padding */
+        font-size: 1rem; /* Fonte um pouco menor */
+        height: 42px; /* Altura um pouco menor */
+    }
+    
+    .custom-clear-btn {
+        padding: 0 12px; /* Reduz um pouco o padding */
+        font-size: 0.8rem; /* Fonte um pouco menor */
+        height: 42px; /* Altura um pouco menor */
+    }
+}
+
+/* AJUSTES PARA TELAS MUITO PEQUENAS */
+@media (max-width: 480px) {
+    .search-box {
+        min-width: 250px; /* Largura mínima menor */
+    }
+    
+    .custom-search-input {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+    }
+    
+    .custom-clear-btn {
+        padding: 0 8px;
+    }
+}
+
+select:focus {
+    background-color: yellow;
+    outline: none;
+    border: 1px solid #ffa500;
+}
+
+/********************************************/
+
+input:required:invalid,
+select:required:invalid,
+textarea:required:invalid {
+    border: 1px solid rgba(255, 0, 0, 0.5); /* vermelho suave */
+    background-color: rgba(255, 0, 0, 0.05); /* fundo levemente rosado */
+}
+
+/* Quando focado, manter o realce */
+input:required:invalid:focus,
+select:required:invalid:focus,
+textarea:required:invalid:focus {
+    border: 1px solid rgba(255, 0, 0, 0.7);
+    box-shadow: 0 0 5px rgba(255, 0, 0, 0.3);
+    background-color: rgba(255, 0, 0, 0.08);
+}
+
+/*******************************************/
+/* Ajuste no container principal para compactar o conteúdo */
+.main-container {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 60px); /* Ajuste para o footer */
+    padding-bottom: 0;
+}
+
+/* Se precisar remover espaços extras */
+.borda-container {
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+footer {
+    background-color: #000;
+    color: #fff;
+    text-align: center;
+    padding: 5px 15px; 
+    font-size: 14px;
+    width: 100%;
+    margin-top: 0;
+    position: relative;
+    z-index: 100;
+    flex-shrink: 0;
+}
+/****************************************************/
+
+.topo-centralizado {
+    margin-bottom: 0px;
+}
+
+.borda-container {
+    margin-top: 0; 
+    padding-top: 0;
+}
+
+.borda, .borda-form {
+    margin-top: 0; 
+}
+
+/*****************************************************************/
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    background-color: white;
+    list-style: none;
+    padding: 10px;
+    border: 1px solid #ccc;
+    z-index: 999;
+    transition: opacity 0.3s ease;
+}
+
+.dropdown-menu.show {
+    display: block;
+}
+
+/********************************************************************/
+.campo-tecnicoResponsavel {
+    text-transform: uppercase;
+}
+
+/******************************************************************/
+
+.form-groupS {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* espaçamento entre itens */
+}
+
+.form-group label {
+    margin: 0;
+}
+
+/*************************************************/
+
+.header-divider {
+    width: 100%;
+    max-width: 1200px;
+    margin: 15px auto;
+    border: none;
+    border-top: 2px solid #007BFF;
+}
+
+/***************************************************/
+.form-group input,
+.form-group textarea {
+    width: 95%;
+    box-sizing: border-box;
+}
+
+
+
+
+
+
+

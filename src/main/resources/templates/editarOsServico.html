@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Ordens de Serviço - Editar OS em Serviço</title>
+    <link rel="icon" href="/img/favicon.png" type="image/x-png">
+    <link rel="stylesheet" href="/css/abrirOs-style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="/js/dropDownMenu.js" defer></script>
+    <script src="/js/btnVoltar.js" defer></script>
+    <script src="/js/alertasSwal.js" defer></script>
+    <script src="/js/limiteLinhas.js" defer></script>
+    <script src="/js/contador.js" defer></script>
+</head>
+<body id="body-home">
+
+<!-- Mensagem de erro -->
+<div th:if="${erro}" class="alert alert-danger">
+    <span th:text="${erro}"></span>
+</div>
+
+<div class="main-container">
+
+    <!-- Cabeçalho -->
+        <div class="topo-centralizado">
+    <div class="header-flex">
+        <img src="/img/logoSigos.png" alt="Logo SIGOS">
+        <div class="header-textos">
+            <h1 id="titulo-home">SIGOS - SISTEMA INTEGRADO DE GESTÃO DE ORDENS DE SERVIÇO</h1>
+            <h2 id="titulo-home2">Prefeitura Municipal de Belford Roxo</h2>
+        </div>
+        <img src="/img/logoPrefeitura.png" alt="Logo Prefeitura">
+        
+        <!-- Menu de usuário movido para dentro do cabeçalho -->
+        <div class="dropdown-user-container">
+            <div class="dropdown-user">
+                <button class="btn-secundary" onclick="toggleDropdown()">
+                    Olá, <span th:text="${nome} ?: 'Usuário'"></span> ▼
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a href="alterarSenha">Alterar Senha</a></li><br>
+                    <li><a href="/sair">Sair do Sistema</a></li>
+                </ul>
+
+            </div>
+        </div>
+    </div>
+    <hr class="header-divider">
+    </div>
+
+    <!-- Conteúdo principal -->
+    <div class="borda-container">
+
+        <!-- Área para conteúdo dinâmico (lista, busca, etc.) -->
+        <div class="borda-form">
+
+    <form id="osFormEditarServico" th:action="@{/editarOsServico}" th:object="${ordemDTO}" method="post" class="needs-validation" novalidate>
+
+
+    <div class="form-group">
+        <label for="odsId">Número da OS:</label>
+        <input type="text" id="odsId" name="odsId" th:field="*{odsId}" class="campo-odsId" readonly>
+    </div>
+
+    <!-- ID oculto da OS -->
+    <input type="hidden" th:field="*{odsId}" />
+
+    <div class="form-group">
+    <label for="locNome">Local:</label>
+    <input type="text" id="locNome" name="locNome" th:field="*{locNome}" class="campo-locNome" readonly>
+    </div>
+
+    <!-- Secretaria (apenas leitura) -->
+    <div class="form-group">
+    <label for="secretaria">Secretaria:</label>
+    <input type="text" id="secretaria" name="secretaria" class="campo-secretaria" readonly
+           th:value="*{secNome}">
+    </div>
+
+
+    <!-- Patrimônio (com datalist e campo hidden para o ID) -->
+    <div class="form-group">
+        <label for="patrimonio">Patrimônio:</label>
+        <input type="text" id="patrimonio" name="patrimonio"
+               th:value="*{patDescricao}" list="patrimonioList" class="campo-patrimonio" readonly>
+        <input type="hidden" id="patId" name="patId" th:field="*{patId}">
+    </div>
+
+   
+    <div class="form-group">
+    <label>Defeito Apresentado:</label>
+    <input type="text"  th:value="${ordemDTO.defNome}" class="campo-defeito-apresentado" readonly />
+
+<input type="hidden" name="defId" th:value="${ordemDTO.defId}" />
+
+</div>
+
+
+    <!-- Descrição do defeito -->
+<div class="form-group">
+    <label for="ddefeito">Descreva o Defeito:</label>
+    <textarea id="ddefeito" name="odsDescricaoDefeito"
+              th:field="*{odsDescricaoDefeito}"
+              rows="5" cols="40"
+              maxlength="200"
+              class="campo-descreva-defeito"
+              placeholder="Máximo 200 caracteres"
+              readonly
+              style="resize: none;"></textarea>
+</div>
+
+
+
+    <!-- Técnico Responsável -->
+            <div class="form-group">
+                <label for="usuIdTecResp">Técnico Responsável:</label>
+                <select class="form-control" id="usuIdTecResp" name="usuIdTecResp" required>
+                    <!-- Opção padrão -->
+                    <option value="" disabled th:selected="${ordemDTO.usuIdTecResp == null}">
+                        -- Selecione --
+                    </option>
+
+                    <!-- Lista de técnicos -->
+                    <option th:each="tecnico : ${tecnicos}"
+                            th:value="${tecnico.usuId}"
+                            th:text="${tecnico.usuNome}"
+                            th:selected="${ordemDTO.usuIdTecResp != null and tecnico.usuId == ordemDTO.usuIdTecResp}">
+                    </option>
+                </select>
+            </div>
+
+
+<!-- Descrição do Serviço -->
+<div class="form-group">
+    <label for="dservico">Descreva o Serviço:</label>
+    <textarea id="dservico" name="odsDescricaoServico" 
+              th:field="*{odsDescricaoServico}" 
+              rows="5" cols="40" maxlength="200" 
+              placeholder="Máximo 200 caracteres"
+              oninput="limitarCaracteresInput(this, 200)"
+              style="resize: none;" required></textarea>
+    <small id="dservico-contador" class="text-muted">0/200 caracteres</small>
+</div>
+
+
+
+    <!-- Botões -->
+    <br>
+    <div class="form-group">
+        <button type="submit" class="btn btn-primary">Salvar</button>
+    </div>
+    
+    <div class="form-group">
+        <a href="#" id="btnVoltar">Voltar</a>
+    </div>
+
+</form>
+
+            <!-- FIM DO FORMULÁRIO PRINCIPAL -->
+
+        </div>
+    </div> <!-- Fim de .borda-container -->
+</div> <!-- Fim de .main-container -->
+
+<footer>
+    © 2025 Prefeitura Municipal de Belford Roxo | Desenvolvido por 
+    <a href="#">
+        Secretaria Municipal de Ciência e Tecnologia
+        <img src="img/whatsapp.png" alt="Contato" style="vertical-align: middle; width: 20px; height: 20px; margin-left: 5px;">
+        (021)-98207-6967
+    </a>
+</footer>
+
+</body>
+</html>

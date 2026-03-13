@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Ordens de Serviço - Registro</title>
+    <link rel="icon" href="/img/favicon.png" type="image/x-png">
+    <link rel="stylesheet" href="/css/home-style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="/js/registrarUsuario.js" defer></script>
+    <script src="/js/inputTelefone.js" defer></script>
+    <script src="/js/buscaLocal.js" defer></script>
+    <script src="/js/btnVoltar.js" defer></script>
+</head>
+<body id="body-home">
+
+<!-- Mensagem de erro -->
+<div th:if="${erro}" class="alert alert-danger">
+    <span th:text="${erro}"></span>
+</div>
+
+<div class="main-container">
+
+    <!-- Cabeçalho -->
+     <div class="topo-centralizado">
+    <div class="header-flex">
+        <img src="/img/logoSigos.png" alt="Logo SIGOS">
+        <div class="header-textos">
+            <h1 id="titulo-home">SIGOS - SISTEMA INTEGRADO DE GESTÃO DE ORDENS DE SERVIÇO</h1>
+            <h2 id="titulo-home2">Prefeitura Municipal de Belford Roxo</h2>
+        </div>
+         <img src="/img/logoPrefeitura.png" alt="Logo Prefeitura">
+    </div>
+    <hr class="header-divider">
+    </div>
+
+    <!-- Container Principal (Bandeira + Formulário) -->
+    <div class="container-principal">
+       
+         <div id="video-container">
+            <video id="intro-video" autoplay muted loop playsinline>
+                <source src="/videos/intro.mp4" type="video/mp4">
+                Seu navegador não suporta vídeos HTML5.
+            </video>
+        </div>
+
+        <!-- Formulário de Registro à direita -->
+        <div class="borda-container">
+            <div class="borda-form">
+                <form id="registroForm">
+                    <div class="borda">
+                        <h2>Registro de Usuário</h2>
+                        <br />
+
+                        <div class="form-group">
+                            <label for="user">Nome de Usuário:</label>
+                            <input type="text" id="user" name="user" placeholder="Digite seu nome de Usuário" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email:</label>
+                            <input type="email" id="email" name="email" placeholder="Digite seu Email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="senha">Senha:</label>
+                            <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="novasenha">Confirme sua Senha:</label>
+                            <input type="password" id="novasenha" name="novasenha" placeholder="Confirme sua senha" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="usutelefone">Telefone:</label>
+                            <input type="text" id="usutelefone" name="usutelefone" placeholder="Telefone" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="usuCelular">Celular:</label>
+                            <input type="text" id="usucelular" name="usucelular" placeholder="Celular" required>
+                        </div>
+
+                        <div class="form-group">
+                        <label for="locNome">Local:</label>
+                        <input list="locais" id="locNome" name="locNome" autocomplete="off" required>
+                        <datalist id="locais"></datalist>
+
+                        <!-- campo escondido que realmente envia o ID -->
+                        <input type="hidden" id="locId" name="locId">
+                        </div>
+
+
+                        <div class="form-group">
+                            <button class="btn-register" id="botao-registre" type="submit">Cadastrar</button>
+                        </div>
+
+                        <div class="form-group">
+                            <a href="#" id="btnVoltar">Voltar</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    © 2025 Prefeitura Municipal de Belford Roxo | Desenvolvido por 
+    <a href="#">
+        Secretaria Municipal de Ciência e Tecnologia
+        <img src="img/whatsapp.png" alt="Contato" style="vertical-align: middle; width: 20px; height: 20px; margin-left: 5px;">
+        (021)-98207-6967
+    </a>
+</footer>
+
+<script>
+    // Esconde mensagem de erro após 2 segundos
+    var erroMsg = document.getElementById("erroMsg");
+    if (erroMsg) {
+        setTimeout(function () {
+            erroMsg.style.display = "none";
+        }, 2000);
+    }
+</script>
+
+</body>
+</html>
